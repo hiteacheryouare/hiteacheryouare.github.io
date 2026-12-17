@@ -430,6 +430,34 @@ body.is-taken-over {
 	}
 }
 
+// The wallpaper montage plays over the rainbow it ends on, then steps aside so
+// the hero rests on the live gradient instead of a frozen video frame.
+.hero-montage {
+	position: relative;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	background: var(--rainbow-x);
+
+	video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: opacity 0.4s ease;
+	}
+
+	&.is-settled video {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		video {
+			display: none;
+		}
+	}
+}
+
 .page-open {
 	max-width: 52ch;
 	margin-bottom: clamp(2rem, 5vw, 3.5rem);

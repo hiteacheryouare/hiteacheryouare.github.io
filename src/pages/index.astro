@@ -20,8 +20,17 @@ const recentReleases = releases.slice(0, 3);
 			<h1>I build things I actually want to use.</h1>
 			<p>Some are useful, some just make me laugh. I hope you find a bit of both here.</p>
 		</div>
-		<figure class="hero-figure">
-			<img src="/IMG_1577.webp" alt="Boston at night, photographed by Ryan Mullin" />
+		<figure class="hero-figure hero-montage" data-hero-montage aria-hidden="true">
+			<video
+				src="/hero/montage.mp4"
+				poster="/hero/montage-poster.jpg"
+				width="1200"
+				height="800"
+				muted
+				playsinline
+				preload="auto"
+				disablepictureinpicture
+			></video>
 		</figure>
 	</section>
 
@@ -117,6 +126,30 @@ const recentReleases = releases.slice(0, 3);
 		</form>
 	</section>
 </Layout>
+
+<script>
+	// The montage waits for the intro takeover to clear, then plays once and
+	// hands off to the CSS rainbow behind it, which its last frame matches.
+	document.addEventListener('astro:page-load', () => {
+		const figure = document.querySelector<HTMLElement>('[data-hero-montage]');
+		const video = figure?.querySelector('video');
+		if (!figure || !video) return;
+
+		const settle = () => figure.classList.add('is-settled');
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return settle();
+
+		video.addEventListener('ended', settle, { once: true });
+		const play = () => video.play().catch(settle);
+
+		if (!document.body.classList.contains('is-taken-over')) return play();
+		const observer = new MutationObserver(() => {
+			if (document.body.classList.contains('is-taken-over')) return;
+			observer.disconnect();
+			play();
+		});
+		observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+	});
+</script>
 
 <script>
 	// Browsers don't reliably submit a form to a mailto: action, so compose the
