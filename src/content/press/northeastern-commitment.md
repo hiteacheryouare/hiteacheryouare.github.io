@@ -6,7 +6,7 @@ voice: "third"
 dateline: "Cherry Hill, N.J."
 pubDate: "May 1 2025"
 heroImage:
-    src: "/waves.png"
+    src: "/NortheasternUImage.jpg"
     alt: "abstract waves"
 ---
 
